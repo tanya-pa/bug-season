@@ -1,0 +1,8 @@
+Imports:
+  usethis,
+  reprex,
+  miniUI,
+  devtools,
+  gitcreds,
+  tidyverse,
+  pak
