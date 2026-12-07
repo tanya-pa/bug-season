@@ -51,3 +51,6 @@ rsconnect/
 *-A.R
 
 .Rproj.user
+
+# Raw GBIF downloads
+data-raw/raw/
