@@ -5,4 +5,9 @@ Imports:
   devtools,
   gitcreds,
   tidyverse,
-  pak
+  pak,
+  rgbif,
+  ggiraph,
+  leaflet,
+  rsconnect,
+  quarto
