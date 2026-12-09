@@ -41,6 +41,9 @@ Files in `data/`:
 | `effort_daily.rds` | Number of observers per day, across all taxa |
 | `cleaning_funnel.rds` | Row count after each cleaning step |
 | `cleaning_checks.rds` | Records by year and order, and top 10 observers' share |
+| `effort_weekly.rds` | Observer-days per week (all taxa, years pooled), low-effort weeks flagged |
+| `phenology_weekly.rds` | Featured species' weekly records, effort-adjusted rate, smoothed rate, scaled curve |
+| `species_metrics.rds` | One row per featured species: peak week, flight period, season, counts, common name and photo |
 
 
 ## How to Reproduce
@@ -59,7 +62,7 @@ You will need R 4.6 and a free [GBIF account](https://www.gbif.org/user/profile)
    GBIF_EMAIL=your_email
    ```
 
-Steps 4 to 6 are only needed to rebuild `data/` from scratch. The processed files are committed:
+Steps 4 to 7 are only needed to rebuild `data/` from scratch. The processed files are committed:
 4. Get raw data:
    ```r
    source("data-raw/01_download.R")
@@ -72,5 +75,9 @@ Steps 4 to 6 are only needed to rebuild `data/` from scratch. The processed file
 6. Look up common names (calls iNaturalist API):
    ```r
    source("data-raw/02b_common_names.R")
+   ```
+7. Compute effort-adjusted phenology and species metrics:
+   ```r
+   source("data-raw/03_phenology.R")
    ```
 
