@@ -54,3 +54,7 @@ rsconnect/
 
 # Raw GBIF downloads
 data-raw/raw/
+
+# README artificats
+README.html
+README_files/

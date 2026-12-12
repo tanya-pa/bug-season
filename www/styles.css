@@ -1,0 +1,188 @@
+/* Atkinson Hyperlegible */
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("fonts/AtkinsonHyperlegible-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("fonts/AtkinsonHyperlegible-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --bug-bg: #F7F1E3;
+  --bug-card: #FFFCF5;
+  --bug-tan: #E8DCC0;
+  --bug-text: #2E2A21;
+  --bug-muted: #5E5545;
+  --bug-forest: #35603F;
+  --bug-terracotta: #A4482A;
+  --bug-bark: #6B4F2E;
+}
+
+/* navbar */
+.navbar {
+  background-color: var(--bug-forest) !important;
+}
+.navbar .navbar-brand,
+.navbar .nav-link {
+  color: var(--bug-bg) !important;
+}
+.navbar .nav-link.active {
+  border-bottom: 3px solid var(--bug-tan);
+  font-weight: 700;
+}
+
+h1, h2, h3, .species-name {
+  color: var(--bug-bark);
+}
+.week-heading {
+  font-size: 1.7rem;
+  margin-bottom: 0.25rem;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+.form-check-input:focus-visible,
+.selectize-input.focus {
+  outline: 3px solid var(--bug-terracotta) !important;
+  outline-offset: 2px;
+}
+
+/* species cards (button) (tab 1) */
+.species-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 0;
+  text-align: left;
+  color: var(--bug-text);
+  background: var(--bug-card);
+  border: 1px solid var(--bug-tan);
+  border-radius: 0.9rem;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(46, 42, 33, 0.08);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.species-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(46, 42, 33, 0.16);
+}
+.card-photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--bug-tan);
+}
+.photo-credit {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--bug-muted);
+  padding: 0.2rem 0.75rem 0;
+}
+.card-body-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.4rem 0.75rem 0.75rem;
+}
+.card-name {
+  font-weight: 700;
+  font-size: 1.1rem;
+  line-height: 1.2;
+}
+.card-sci {
+  font-style: italic;
+  color: var(--bug-muted);
+}
+.card-peak {
+  font-size: 0.85rem;
+  color: var(--bug-muted);
+}
+.sparkline {
+  margin-top: 0.3rem;
+}
+
+/* order badge: color + text both */
+.order-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  background: var(--bug-bg);
+  border: 1px solid var(--bug-tan);
+  border-radius: 999px;
+  padding: 0.05rem 0.6rem;
+  width: fit-content;
+}
+.order-dot {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  border: 1px solid var(--bug-text);
+  margin-right: 0.3rem;
+  vertical-align: -0.05rem;
+}
+
+/* species tab */
+.header-photo {
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+  border-radius: 0.7rem;
+}
+.fact-list {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.2rem 1rem;
+}
+.fact-list dt {
+  color: var(--bug-muted);
+  font-weight: 400;
+}
+.fact-list dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+/* plot summaries */
+.plot-summary {
+  font-size: 0.95rem;
+  color: var(--bug-text);
+  margin: 0.5rem 0 0;
+}
+
+.about-page {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.about-page h2 {
+  margin-top: 1.5rem;
+}
+
+.this-week-sidebar .sidebar-title,
+.clock-sidebar .sidebar-title {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.week-slider label {
+  margin-bottom: 0.6rem;
+}
+.week-range {
+  text-align: center;
+  font-weight: 700;
+}
+.label-note {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--bug-muted);
+  margin-top: 0.1rem;
+}
+.clock-notes p {
+  margin: 0 0 0.25rem;
+}
