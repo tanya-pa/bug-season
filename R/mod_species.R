@@ -21,7 +21,7 @@ species_ui <- function(id, metrics) {
     ),
     uiOutput(ns("header")),
     layout_columns(
-      col_widths = breakpoints(sm = 12, lg = c(7, 5)),
+      col_widths = breakpoints(sm = 12, lg = c(6, 6)),
       card(
         card_header("When should I look?"),
         div(
@@ -36,9 +36,10 @@ species_ui <- function(id, metrics) {
         checkboxInput(
           ns("map_week_only"),
           label = textOutput(ns("map_week_label"), inline = TRUE),
-          value = FALSE
+          value = FALSE,
+          width = "100%"
         ),
-        leafletOutput(ns("map"), height = 380),
+        leafletOutput(ns("map"), height = "100%"),
         p(class = "plot-summary", textOutput(ns("map_summary"), inline = TRUE))
       )
     )
@@ -96,7 +97,7 @@ species_server <- function(id, metrics, phenology, records, selected_species, we
               class = "fact-list",
               tags$dt("Season"), tags$dd(as.character(s$season)),
               tags$dt("Peak"), tags$dd(paste0(week_month_label(s$peak_week), " (week ", s$peak_week, ")")),
-              tags$dt("Flight period"), tags$dd(paste(week_month_label(s$flight_start), "to", week_month_label(s$flight_end))),
+              tags$dt("Active period"), tags$dd(paste(week_month_label(s$flight_start), "to", week_month_label(s$flight_end))),
               tags$dt("Based on"), tags$dd(paste0(
                 scales::comma(s$n_records), " records from ",
                 scales::comma(s$n_observers), " observers"
@@ -129,7 +130,7 @@ species_server <- function(id, metrics, phenology, records, selected_species, we
           selected_week = week()
         ),
         width_svg = 8,
-        height_svg = 4.6,
+        height_svg = 6.3,
         options = list(
           opts_tooltip(css = tooltip_css, use_fill = FALSE),
           opts_hover(css = "opacity:0.8;"),

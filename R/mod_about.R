@@ -50,7 +50,10 @@ about_ui <- function(id, download_log, comparison_label) {
       tags$li(
         strong("Curve: "),
         "scale so each species' busiest week = 1. The peak week is a species' highest point, ",
-        "and the flight period is the middle 80% of its activity."
+        "and the active period is the middle 80% of its activity. ",
+        "We say active, not flight, period because records include every life stage ",
+        "(caterpillars, larvae, cocoons, galls) and insects that rarely fly, like worker ants. ",
+        "It means the weeks when a species is most often found."
       ),
       tags$li(
         strong("Few observers: "),

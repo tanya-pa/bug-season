@@ -32,6 +32,7 @@ ui <- page_navbar(
   title = span(span("🐞", `aria-hidden` = "true"), "Bug Season"),
   window_title = "Bug Season: The Insects of Ithaca",
   theme = bug_theme(),
+  fillable = c("this_week", "clock"),
   header = tags$head(tags$link(rel = "stylesheet", href = "styles.css")),
   nav_panel("This Week", value = "this_week", this_week_ui("this_week", current_week())),
   nav_panel("Insect Clock", value = "clock", clock_ui("clock", max_per_order)),

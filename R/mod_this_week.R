@@ -75,7 +75,7 @@ this_week_server <- function(id, metrics, phenology, effort) {
         filter(pmin(gap, 52 - gap) <= 1, order_group %in% input$orders)
 
       if (nrow(at_peak) == 0) {
-        sentence <- "No featured species are at their peak this week, but these are still around."
+        sentence <- "No featured species are at their peak this week, but these critters are still around!"
       } else {
         top_groups <- at_peak %>%
           count(order_group, sort = TRUE) %>%
@@ -127,7 +127,7 @@ this_week_server <- function(id, metrics, phenology, effort) {
       tagList(
         p(
           class = "text-muted small",
-          "The species most often seen this week, adjusted for how many people were out looking for them. Select a card to see that species in detail."
+          "The species most often seen this week. Select a card to see that species in detail."
         ),
         layout_column_wrap(width = "230px", gap = "1rem", !!!cards)
       )

@@ -185,7 +185,7 @@ plot_clock <- function(metrics, view = "radial", today_week = current_week()) {
       tooltip = paste0(
         "<b>", display_name, "</b><br>",
         order_labels[as.character(order_group)], " (", order, ")<br>",
-        "Flies ", week_month_label(flight_start), " to ",
+        "Active ", week_month_label(flight_start), " to ",
         week_month_label(flight_end), "<br>",
         "Peak: week ", peak_week, " (", week_month_label(peak_week), ")<br>",
         n_records, " records"

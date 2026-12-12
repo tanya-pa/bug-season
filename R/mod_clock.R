@@ -38,7 +38,7 @@ clock_ui <- function(id, max_per_order) {
       card_header(textOutput(ns("title"), inline = TRUE)),
       div(
         role = "img",
-        `aria-label` = "Insect clock. Bars show when each species is flying, colored by insect group. Use the Species tab for a keyboard-friendly list.",
+        `aria-label` = "Insect clock. Bars show when each species is active, colored by insect group. Use the Species tab for a keyboard-friendly list.",
         girafeOutput(ns("clock"), height = "auto")
       ),
       div(
@@ -48,7 +48,7 @@ clock_ui <- function(id, max_per_order) {
       ),
       p(
         class = "text-muted small",
-        "Each bar goes from the start to the end of a species' flight period (the middle 80% of its activity).",
+        "Each bar goes from the start to the end of a species' active period (the middle 80% of its activity).",
         "The white dot is its peak week and the red line is today.",
         "Hover for details, or select a bar to open the information for that species."
       )
@@ -96,11 +96,11 @@ clock_server <- function(id, metrics) {
 
     output$summary <- renderText({
       today <- current_week()
-      flying <- shown() %>%
+      active <- shown() %>%
         filter(flight_start <= today, flight_end >= today)
       paste0(
         "Showing ", nrow(shown()), " species. ",
-        nrow(flying), " of them are usually flying this week (week ", today, ")."
+        nrow(active), " of them are usually active this week (week ", today, ")."
       )
     })
 
