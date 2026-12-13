@@ -114,8 +114,17 @@ about_ui <- function(id, download_log, comparison_label) {
 # TWO. server
 about_server <- function(id, effort, phenology, funnel, comparison_species, comparison_label) {
   moduleServer(id, function(input, output, session) {
+    plot_width <- function(name) {
+      function() {
+        shown_width <- session$clientData[[paste0("output_", session$ns(name), "_width")]]
+        max(shown_width, 750)
+      }
+    }
+
     output$effort <- renderPlot(
       plot_effort(effort),
+      width = plot_width("effort"),
+      height = 380,
       alt = "Bar chart of observer-days per week, pooled from 2010 to 2026. Effort is low in winter, rises through spring with a jump in late April, and peaks in late August."
     )
     output$effort_summary <- renderText({
@@ -127,6 +136,8 @@ about_server <- function(id, effort, phenology, funnel, comparison_species, comp
 
     output$comparison <- renderPlot(
       plot_raw_vs_adjusted(phenology, comparison_species, comparison_label),
+      width = plot_width("comparison"),
+      height = 380,
       alt = paste(
         "Two curves for the", comparison_label,
         ": raw record counts on top and observer-adjusted activity below."
@@ -145,6 +156,8 @@ about_server <- function(id, effort, phenology, funnel, comparison_species, comp
 
     output$funnel <- renderPlot(
       plot_funnel(funnel),
+      width = plot_width("funnel"),
+      height = 340,
       alt = "Bar chart of record counts after each cleaning step. It starts about 68,000 downloaded records to about 38,000 used in the end after cleaning."
     )
     output$funnel_summary <- renderText({

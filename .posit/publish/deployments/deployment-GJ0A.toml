@@ -10,8 +10,8 @@ id = "01a26bee-4491-ee35-c61a-d516dbebed6c"
 dashboard_url = "https://connect.posit.cloud/tanyapaul/content/01a26bee-4491-ee35-c61a-d516dbebed6c"
 direct_url = "https://01a26bee-4491-ee35-c61a-d516dbebed6c.share.connect.posit.cloud"
 logs_url = "https://connect.posit.cloud/tanyapaul/content/01a26bee-4491-ee35-c61a-d516dbebed6c/history"
-deployed_at = "2026-12-12T20:25:21.675Z"
-bundle_id = "01a26bee-4491-935b-5d02-1669218cba57"
+deployed_at = "2026-12-13T22:52:48.841Z"
+bundle_id = "01a2719b-a1f7-20e6-8f19-5ae04ad4f07b"
 files = [
     ".posit/publish/bug-season-4PH6.toml",
     ".posit/publish/deployments/deployment-GJ0A.toml",

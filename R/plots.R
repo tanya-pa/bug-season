@@ -324,9 +324,10 @@ plot_funnel <- function(cleaning_funnel) {
 
 
 # SIX. sparkline for species cards
-sparkline_svg <- function(rate_norm, selected_week, dot_color = ui_colors[["terracotta"]], width = 160, height = 36) {
-  x <- (seq_along(rate_norm) - 1) / 51 * width
-  y <- height - 3 - rate_norm * (height - 6)
+sparkline_svg <- function(rate_norm, selected_week, dot_color = ui_colors[["terracotta"]], width = 160, height = 42) {
+  pad <- 6
+  x <- pad + (seq_along(rate_norm) - 1) / 51 * (width - 2 * pad)
+  y <- height - pad - rate_norm * (height - 2 * pad)
   points <- paste(round(x, 1), round(y, 1), sep = ",", collapse = " ")
   htmltools::HTML(sprintf(
     paste0(

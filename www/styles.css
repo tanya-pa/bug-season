@@ -34,6 +34,32 @@
 .navbar .nav-link.active {
   border-bottom: 3px solid var(--bug-tan);
   font-weight: 700;
+  width: fit-content;
+}
+.navbar-nav {
+  column-gap: 1.25rem;
+}
+.navbar-collapse.show .nav-link.active,
+.navbar-collapse.collapsing .nav-link.active {
+  border-bottom: none;
+  text-decoration: underline 2px var(--bug-tan);
+  text-underline-offset: 4px;
+}
+
+.hide-tooltips div[class*="tooltip_"] {
+  display: none !important;
+}
+
+#species-map {
+  min-height: 420px;
+}
+
+.about-page .shiny-plot-output {
+  height: auto !important;
+}
+.about-page .shiny-plot-output img {
+  max-width: 100%;
+  height: auto;
 }
 
 h1, h2, h3, .species-name {

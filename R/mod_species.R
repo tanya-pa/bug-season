@@ -13,7 +13,7 @@ species_ui <- function(id, metrics) {
       class = "species-picker",
       selectizeInput(
         ns("species"),
-        label = "Find a species by typing a common or scientific name",
+        label = "Find a species by typing its common or scientific name",
         choices = choices,
         selected = "Danaus plexippus",
         width = "100%"

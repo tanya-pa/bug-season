@@ -33,7 +33,22 @@ ui <- page_navbar(
   window_title = "Bug Season: The Insects of Ithaca",
   theme = bug_theme(),
   fillable = c("this_week", "clock"),
-  header = tags$head(tags$link(rel = "stylesheet", href = "styles.css")),
+  header = tags$head(
+    tags$link(rel = "stylesheet", href = "styles.css"),
+    tags$script(HTML(
+      "function hideTooltips() {
+        $('body').addClass('hide-tooltips');
+        $('div[class*=\"tooltip_\"]').css('opacity', 0);
+      }
+      $(document).on('shown.bs.tab', hideTooltips);
+      $(document).on('shiny:inputchanged', function(e) {
+        if (e.name === 'tabs') hideTooltips();
+      });
+      $(document).on('mouseover touchstart', '.girafe', function() {
+        $('body').removeClass('hide-tooltips');
+      });"
+    ))
+  ),
   nav_panel("This Week", value = "this_week", this_week_ui("this_week", current_week())),
   nav_panel("Insect Clock", value = "clock", clock_ui("clock", max_per_order)),
   nav_panel("Species", value = "species", species_ui("species", metrics)),
