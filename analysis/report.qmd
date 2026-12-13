@@ -1,0 +1,114 @@
+---
+title: "Bug Season"
+subtitle: "INFO 3302: Project 03 Report"
+author: "Tanya Paul (tp389)"
+date: "December 14, 2026"
+format: typst
+---
+
+**App:** [https://tanyapaul-bug-season.share.connect.posit.cloud](https://tanyapaul-bug-season.share.connect.posit.cloud/)
+
+## Introduction
+
+Thousands of insect species live around Ithaca, New York, but someone who has just gotten into bug-watching (like me!) runs into a big problem quickly: field guides tell you *what* insects live here, not *when* specifically to look for them.
+
+iNaturalist is a staple tool in the entomology community, and seems like it might be the answer to this questions. People in Tompkins County have posted tens of thousands of research-grade insect observations, each with a date and a location. The issue is that raw counts are misleading. They mostly track when *people* are outside, looking for organisms, not necessarily when *insects* are active. Many more people post in summer than in winter, and there is a spike every late April during the City Nature Challenge. A species that looks like it peaks in May might only peak because that is when everyone is out with their phones.
+
+**Bug Season** is a Shiny app that corrects for this issue! It shows which insects are active around Ithaca (specifically Tompkins County) in each week of the year, adjusted for how many observers are looking. The study of when organisms appear through the year is called *phenology*, and the main question the app answers is a phenology question: *what insects could I find this week, and where?*
+
+My intended audience is local hikers, gardeners, teachers and new naturalists/entomologists. More specifically, the main user I designed for is a college student who has just started noticing bugs. They might have a phone and a free afternoon, but they do not know what "observer effort" means, nor should they have to. My objectives were:
+
+1.  Turn citizen-science records into clear, week-by-week expectations of what insects are active.
+2.  Make those expectations easy to use outdoors and for beginners: photos, common names, maps, and plain activity data.
+3.  Be transparent about where the data is lacking, to build trust and critical thinking with users.
+
+## Data and Method
+
+**Data Sources:** All data comes from the iNaturalist Research-grade Observations dataset, downloaded through the GBIF API with {rgbif}. I made two downloads, filtered to the Tompkins County boundary. The first is every insect record (67,996), in a format that includes photo URLs and licenses. The second is every record of *any* species (177,124), which I used to measure how many people were out observing in the area. I used `occ_download()` rather than a quick search query because each download then gets a DOI. This makes the data snapshot I obtained cite-able and reproducible, as per the project instructions.
+
+**Cleaning:** I cleaned the insect records in seven steps and counted the rows after each one. The final data has 37,885 records of 516 "featured" species (explained below), from 2010 to 2026. Several steps contained important decisions:
+
+- **Subspecies:** My original plan dropped data point not identified to the species rank. However, this removed 495 records of very familiar insects (ex. White Admiral, Eastern Carpenter Bee, Monarch) just because an observer happened to identify the subspecies. I therefore changed the rule to count subspecies under their broader species.
+- **Thinning Records:** One person's repeated observations (for example, at a moth light in the summer) could make a species seem far more common than it really is, so I kept one record per observer x species x day, which removed 5,003 records.
+- **Year Cutoff:** I counted records by year before choosing a cutoff. I found that 2010–2016 contribute under 2% of all records, but also saw that cutting them would remove 14 species out of the featured list, so I kept 2010 and stated the sparseness as a limitation on the "About" section of the site and this report.
+- **Featured Species:** I decided that a species needs at least **25** records to be "featured" on the site and have a seasonal curve. I also considered 50 (237 species) and 100 (95 species), which would give smoother, more accurate curves, but those cutoffs would remove many species people might want to look up.
+
+**Effort Adjustment:** For each week of the year, I counted *observer-days*, defined as the number of people who posted *anything* (plant, bird, insect, etc.) on each day, summed over the week. Each species' weekly records are then divided by that week's effort, smoothed over three weeks, and scaled so each species peaks at 1. The alternative I rejected was measuring effort from insect records themselves. This would just cancel out any signals from the observer effort.
+
+![As picture above, observer effort is about 18 times higher in late summer than in midwinter.](figures/effort-curve.png){width="85%"}
+
+This adjustment has tangible changes on the perception of the data, which is why I included it. For example, raw counts of the Asian Lady Beetle (an extremely common insect to spot in Ithaca) peak in mid June, when many people are outside. Adjusted for effort, however, its activity peaks in late October, when swarms gather on sunny house walls before the winter. Across all species, this the shift is usually smaller (a median of one week), but 80 species move by more than two weeks.
+
+![The adjustment moves the Asian Lady Beetle's peak from June to late October.](figures/raw-vs-adjusted-asian-lady-beetle.png){width="75%"}
+
+**Fun fact:** Most "lady bugs" people see are actually the invasive Asian Lady Beetle! They are far more common, and distinguishable from Lady Bugs from the "M"/"W" markings on their heads and variety in color and spots.
+
+**Pivots & Caveats:**
+
+Dividing by effort has a key weakness to note. Midwinter weeks have only about 110 observer-days, meaning one winter record counts \~18 times as much as a late-summer record. In my first version of data cleaning, the Emerald Ash Borer, a summer beetle, was computed to have a peak week in early January due to a handful of winter records. To mitigate instances like this, I flagged the lowest-effort 10% of weeks, shaded them in every plot with the label "few observers" for user transparency, and excluded them when picking each species' peak week. This fixed every species that peaked in a flagged week, though not all the winter artifacts (see Limitations for further discussion).
+
+I also renamed one key metric. My plan and first draft of the Shiny application called the middle 80% of a species' activity its "flight period," which is a standard phenology term to discuss the peak activity and duration of flying organisms, mainly insects capable of flight. But the data includes insects like caterpillars, galls, cocoons and worker ants, so it actually shows when a species is *found*, not when it flies. The app now says "active period" instead, and the "About" tab explains this new terminology.
+
+## Designing for the Target Audience
+
+I organized the app around the questions I thought a user might ask, and also in the order they might ask them:
+
+1.  **"What's bugs are out right now?"** The "This Week" tab opens on the current week and shows the 12 (or less) species most likely to be found, as photo cards with common names, a plain-English group which users can filter by, and a tiny (more impressionistic) activity curve. There is also a one-sentence summary names how many species are at their peak, and which groups dominate the activity, if applicable. This gives the user a clear birds-eye view of what they can expect to find when they leave the house!
+2.  **"What's coming up?"** The "Insect Clock" shows *every* species' active period on one chart, so users can plan ahead and identify when their favorite insects will be out throughout the year.
+3.  **"Tell me about this species."** Clicking any card or clock bar opens the "Species" tab. It gives a photo and facts about the specific insect, along with the full, detailed adjusted seasonal curve (over faint raw-count bars so both are visible) and a simple map of where it has been seen in Tompkins County, which can be filtered to the chosen week.
+4.  **"Why should I trust this?"** The "About" tab explains the adjustment with the two figures above, the cleaning steps, and the limitations, so all decisions are transparent. This also encourages new naturalists to think critically about their sources.
+
+**Radial vs. Linear Clock:** The circular "insect clock" is striking, memorable, and shows the shape of the year at a quick glance. But, comparing arc lengths on a circle is a challenging visual perception task, so I decided to add a linear timeline toggle that is easier to read more precisely. Since all 516 featured species on the graph would also make either view almost unreadable, the clock shows the 10 most-recorded species per group by default, with a slider to adjust this number, and a note that says how many are hidden.
+
+**Color & Typeface:** The interface uses earthy tans and greens to feel like a nature-oriented field notebook. I considered using earthy colors for the insect groups too, but muted greens and browns are hard to tell apart, especially for colorblind users, so the groups use the colorblind-safe Okabe-Ito palette instead. Some of these colors are faint on cream, so all bars and dots have a dark outline and every color is double-encoded with a text label. All text passes 4.5:1 contrast. The font is Atkinson Hyperlegible, designed for low-vision readers. It is bundled with the app so it loads offline.
+
+**Usability Outdoors:** Presumably, a user will likely use this app on their phone, as they venture outside looking for in-season bugs. So, I also took mobile design into account. For instance, the week slider shows months instead of week numbers. The species cards on the landing page are real buttons, so they can be reached by a keyboard. On mobile, the controls/filters are moved to stack above the cards. Every chart has the takeaway in its title (ex. for a specific species - "Monarch is most active in mid August") and a one-sentence summary underneath it.
+
+![The "This Week" tab in early July.](screenshots/tab1-this-week.png){width="85%"}
+
+## Implementation
+
+The app is split into Shiny modules, one per tab. Clicking a card or a clock bar sets a shared selected-species value that the Species tab then reacts to. Plotting functions take in data and return a ggplot object, so the same function draws a figure in the app and in a static export.
+
+Data downloading and processing steps are stored three numbered scripts in `data-raw/`: download, clean, and compute phenology. The app only reads small, precomputed files in `data/` (produced from these scripts) and doesn't make API calls while running to improve its runtime and loading time. Package versions recorded with {renv}. Finally, the README explains the premise and structure of the app, and also gives steps for rebuilding everything from scratch.
+
+## Beyond the Course
+
+Several parts of this project were completely new concepts to me, or deeper extensions on class topics. I learned to request and document data through the GBIF API (more extensively than the other API work done in class), then clean messy, real-world records. Correcting citizen-science data for observer effort, and computing phenology metrics like peak week and active period, were also new. I also went much further with Shiny modules than in class, structuring a four-tab app as separate pieces that communicate through shared reactive values. Finally, I went deeper into tools we only touched on or had limited exposure to: {bslib} for theme, {ggiraph} for clickable charts, and {leaflet} for clustered maps. I also built the work as a reproducible pipeline across multiple scripts and folders, instead of working in one long script like most class work and past projects.
+
+## Impact & Applications
+
+This app gives new naturalists in the area a reason to go outside and explore right now. Teachers could use it to plan a field trip around insects will actually likely be active, and gardeners can learn which visitors to expect (friendly or otherwise!). Because every species page links to iNaturalist, the app also directs users back to the platform where the data came from, where their own observations would improve it, encouraging participation in the valuable citizen-science platform.
+
+Beyond Ithaca, the pipeline is designed generally. Changing one county code would produce the same app for another county, and the effort correction applies to any volunteered data where *who is looking* varies over time, which is true of most citizen science.
+
+**Future directions:** I see three ways the app can grow further.
+
+- **Splitting years instead of pooling them:** Showing each year separately would let users see whether species are emerging earlier as springs warm (a relevant topic in the naturalist community). However, any comparison would need a clear warning, because iNaturalist itself has grown so much that later years would have earlier first sightings just from more people looking in general.
+- **Adding all kinds of organisms:** Removing the insect filter and adding categories for birds, wildflowers, fungi and more would turn Bug Season into a seasonal guide for every kind of naturalist. Insects are simply the case study I selected because I like them and think they are underappreciated by the general public! The method would already work for any group, since effort is measured across all species.
+- **Building a local community:** Users in Ithaca could log the species they spot, keep a profile of their finds, comment on species pages, and start forum threads ("Fireflies are out at Sapsucker Woods!"). This would be like iNaturalist, but focused specifically on Ithaca's naturalist community and what's happening this week.
+
+{{< pagebreak >}}
+
+## Limitations
+
+I tried to manage some of these limitations inside the product, or at least note them in the "About" page:
+
+- Unequal attention: The effort correction assumes people look equally hard for every insect. They don't: large, photogenic butterflies and dragonflies are overrepresented; Lepidoptera alone are about half of all records. Small flies and wasps are underrepresented.
+- Few observers do most of the work: The 10 most active observers contributed 47% of records, so a few people's habits might shape the records and subsequent curves computed.
+- Location bias: Records cluster near trails, roads, and campus, so the map shows where people look as much as where insects live. The map summary within the app is transparent about this bias.
+- Winter weighting: Even after excluding the lowest-effort weeks, a few species still show late-winter peaks. For example, Emerald Ash Borer now peaks in week 7 rather than week 1, while its adults actually fly in summer.
+- Active periods don't wrap around New Year: Species with winter records end up getting more stretched active periods (ex. the Emerald Ash Borer's active period from January to December).
+- Pooled years: As mentioned in the previous section, combining 2010–2026 hides any change over time, such as earlier springs.
+
+With more time, I would measure effort separately for each insect group (for example, counting only people who post moths when adjusting moth records), use iNaturalist's life-stage labels to separate adults from caterpillars and galls, and compute circular active periods. I would also test the app with a few new naturalists to find points of confusion/clarification.
+
+## Conclusion
+
+Bug Season aims to get people outside and looking closely at the insects around them. Its main question, *what could I find this week, and where?*, sounded simple when I first conceived of it, but answering it meant correcting for observer effort, since raw citizen-science counts describe people's habits as much as insects. Being open about where this correction has limitations means users trust the app at a fair level, and read it more as a guide than absolute truth. After all, the charts are only meant to be a starting point for users. My real goal is for a student to open the app, see that monarchs are at their peak, and walk outside to the nearest milkweed patch to find one, and maybe post their own sighting to contribute to the community and make next year's curves even more accurate.
+
+## GAI Attribution
+
+I wrote the majority of the code and completed the main components of the project (idea, project structure, data cleaning pipeline, graph development, design decisions, iterations, and write-ups) myself by referencing class resources and package documentation. I used Claude only for generic, boilerplate code for specific functions, data wrangling tasks (specifically for phenology analysis and nicely formatting the cleaning funnel), theme settings, debugging the Shiny app module interactions, and cleaning up code formatting.
+
+Overall, I demonstrated mastery by coming up with my own project idea, using my judgment and knowledge from class to design for a specific audience and purpose, implementing design principles related to accessibility, visual hierarchy, perception tasks, etc. and only using GAI for debugging, unlearned features, finding documentation in new packages, and organization, making sure I fully understand its suggestions. All written responses (on the report and application) are my own.

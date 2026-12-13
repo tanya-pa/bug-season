@@ -2,7 +2,7 @@
 
 Bug season is a Shiny app that shows which insects are active around Ithaca, NY (Tompkins County) in each week of the year. Created for INFO 3312, Project 03.
 
-**App Link:** (tba)
+**App Link:** https://tanyapaul-bug-season.share.connect.posit.cloud/
 
 ## Purpose
 
